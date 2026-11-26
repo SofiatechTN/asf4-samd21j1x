@@ -2,8 +2,6 @@
 #ifndef HPL_PM_CONFIG_H
 #define HPL_PM_CONFIG_H
 
-#include "sofios_boards.h"
-
 // <<< Use Configuration Wizard in Context Menu >>>
 
 #include <peripheral_clk_config.h>
@@ -61,7 +59,7 @@
 // <15=> 15
 // <id> nvm_wait_states
 #ifndef CONF_NVM_WAIT_STATE
-#define CONF_NVM_WAIT_STATE 1
+#define CONF_NVM_WAIT_STATE 0
 #endif
 
 // </h>

@@ -2,8 +2,6 @@
 #ifndef HPL_NVMCTRL_CONFIG_H
 #define HPL_NVMCTRL_CONFIG_H
 
-#include "sofios_boards.h"
-
 // <<< Use Configuration Wizard in Context Menu >>>
 
 // <h> Basic Settings

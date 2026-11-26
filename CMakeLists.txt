@@ -32,12 +32,10 @@ target_sources(hal_cmsis INTERFACE ${ASF_SOURCES})
 target_include_directories(hal_cmsis INTERFACE
     ${ASF_ROOT}
     ${ASF_ROOT}/CMSIS/Core/Include
-
     ${ASF_ROOT}/hal/include
     ${ASF_ROOT}/hal/src
     ${ASF_ROOT}/hal/utils/include
     ${ASF_ROOT}/hal/utils/src
-
     ${ASF_ROOT}/hpl/core
     ${ASF_ROOT}/hpl/adc
     ${ASF_ROOT}/hpl/dmac
@@ -51,9 +49,7 @@ target_include_directories(hal_cmsis INTERFACE
     ${ASF_ROOT}/hpl/sysctrl
     ${ASF_ROOT}/hpl/tc
     ${ASF_ROOT}/hpl/wdt
-
     ${ASF_ROOT}/hri
-
     ${ASF_ROOT}/samd21a
     ${ASF_ROOT}/samd21a/include
     ${ASF_ROOT}/samd21a/include/component
@@ -61,7 +57,6 @@ target_include_directories(hal_cmsis INTERFACE
     ${ASF_ROOT}/samd21a/include/pio
     ${ASF_ROOT}/samd21a/gcc
     ${ASF_ROOT}/samd21a/gcc/gcc
-
     ${ASF_ROOT}/usb
     ${ASF_ROOT}/usb/class/cdc
     ${ASF_ROOT}/usb/class/cdc/device

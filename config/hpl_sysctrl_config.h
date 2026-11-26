@@ -2,8 +2,6 @@
 #ifndef HPL_SYSCTRL_CONFIG_H
 #define HPL_SYSCTRL_CONFIG_H
 
-#include "sofios_boards.h"
-
 // <<< Use Configuration Wizard in Context Menu >>>
 
 #define CONF_DFLL_OPEN_LOOP_MODE 0
@@ -48,7 +46,7 @@
 // <i> Indicates whether configuration for OSC8M is enabled or not
 // <id> enable_osc8m
 #ifndef CONF_OSC8M_CONFIG
-#define CONF_OSC8M_CONFIG 0
+#define CONF_OSC8M_CONFIG 1
 #endif
 
 // <h> 8MHz Internal Oscillator (OSC8M) Control
@@ -56,7 +54,7 @@
 // <i> Indicates whether Internal 8 Mhz Oscillator is enabled or not
 // <id> osc8m_arch_enable
 #ifndef CONF_OSC8M_ENABLE
-#define CONF_OSC8M_ENABLE 0
+#define CONF_OSC8M_ENABLE 1
 #endif
 
 // <q> On Demand Control
@@ -199,7 +197,7 @@
 // <i> Indicates whether configuration for External 32K Osc is enabled or not
 // <id> enable_xosc32k
 #ifndef CONF_XOSC32K_CONFIG
-#define CONF_XOSC32K_CONFIG 1
+#define CONF_XOSC32K_CONFIG 0
 #endif
 
 // <h> 32kHz External Crystal Oscillator (XOSC32K) Control
@@ -207,7 +205,7 @@
 // <i> Indicates whether External 32K Oscillator is enabled or not
 // <id> xosc32k_arch_enable
 #ifndef CONF_XOSC32K_ENABLE
-#define CONF_XOSC32K_ENABLE 1
+#define CONF_XOSC32K_ENABLE 0
 #endif
 
 // <q> On Demand
@@ -216,7 +214,7 @@
 // <i> If this bit is 1: the oscillator will only be running when requested by a peripheral.
 // <id> xosc32k_arch_ondemand
 #ifndef CONF_XOSC32K_ONDEMAND
-#define CONF_XOSC32K_ONDEMAND 0
+#define CONF_XOSC32K_ONDEMAND 1
 #endif
 
 // <q> Run In Standby
@@ -225,28 +223,28 @@
 // <i> If this bit is 1: The oscillator is not stopped in standby sleep mode.
 // <id> xosc32k_arch_runstdby
 #ifndef CONF_XOSC32K_RUNSTDBY
-#define CONF_XOSC32K_RUNSTDBY 1
+#define CONF_XOSC32K_RUNSTDBY 0
 #endif
 
 // <q> Enable 1K
 // <i> Enable 1K
 // <id> xosc32k_arch_en1k
 #ifndef CONF_XOSC32K_EN1K
-#define CONF_XOSC32K_EN1K 1
+#define CONF_XOSC32K_EN1K 0
 #endif
 
 // <q> Enable 32Khz Output
 // <i> Enable 32 Khz Output
 // <id> xosc32k_arch_en32k
 #ifndef CONF_XOSC32K_EN32K
-#define CONF_XOSC32K_EN32K 1
+#define CONF_XOSC32K_EN32K 0
 #endif
 
 // <q> Enable XTAL
 // <i> Enable XTAL
 // <id> xosc32k_arch_xtalen
 #ifndef CONF_XOSC32K_XTALEN
-#define CONF_XOSC32K_XTALEN 1
+#define CONF_XOSC32K_XTALEN 0
 #endif
 
 // <q> Write Lock
@@ -260,7 +258,7 @@
 // <i> Indicates whether Automatic Amplitude Control is Enabled or not
 // <id> xosc32k_arch_aampen
 #ifndef CONF_XOSC32K_AAMPEN
-#define CONF_XOSC32K_AAMPEN 1
+#define CONF_XOSC32K_AAMPEN 0
 #endif
 
 // <y> Start up time for the 32K Oscillator
@@ -286,14 +284,14 @@
 // <i> Indicates whether configuration for External Multipurpose Osc is enabled or not
 // <id> enable_xosc
 #ifndef CONF_XOSC_CONFIG
-#define CONF_XOSC_CONFIG 1
+#define CONF_XOSC_CONFIG 0
 #endif
 
 // <o> Frequency <400000-32000000>
 // <i> Oscillation frequency of the resonator connected to the External Multipurpose Crystal Oscillator.
 // <id> xosc_frequency
 #ifndef CONF_XOSC_FREQUENCY
-#define CONF_XOSC_FREQUENCY 8000000
+#define CONF_XOSC_FREQUENCY 400000
 #endif
 
 // <h> External Multipurpose Crystal Oscillator (XOSC) Control
@@ -301,7 +299,7 @@
 // <i> Indicates whether External Multipurpose Oscillator is enabled or not
 // <id> xosc_arch_enable
 #ifndef CONF_XOSC_ENABLE
-#define CONF_XOSC_ENABLE 1
+#define CONF_XOSC_ENABLE 0
 #endif
 
 // <q> On Demand
@@ -310,7 +308,7 @@
 // <i> If this bit is 1: the oscillator will only be running when requested by a peripheral.
 // <id> xosc_arch_ondemand
 #ifndef CONF_XOSC_ONDEMAND
-#define CONF_XOSC_ONDEMAND 0
+#define CONF_XOSC_ONDEMAND 1
 #endif
 
 // <q> Run In Standby
@@ -326,14 +324,14 @@
 // <i> Enable XTAL
 // <id> xosc_arch_xtalen
 #ifndef CONF_XOSC_XTALEN
-#define CONF_XOSC_XTALEN 1
+#define CONF_XOSC_XTALEN 0
 #endif
 
 // <q> Automatic Amplitude Control Enable
 // <i> Indicates whether Automatic Amplitude Control is Enabled or not
 // <id> xosc_arch_ampgc
 #ifndef CONF_XOSC_AMPGC
-#define CONF_XOSC_AMPGC 1
+#define CONF_XOSC_AMPGC 0
 #endif
 
 // <y> Gain of the Oscillator
@@ -345,7 +343,7 @@
 // <i> Select the Gain of the oscillator
 // <id> xosc_arch_gain
 #ifndef CONF_XOSC_GAIN
-#define CONF_XOSC_GAIN SYSCTRL_XOSC_GAIN_2_Val
+#define CONF_XOSC_GAIN SYSCTRL_XOSC_GAIN_0_Val
 #endif
 
 // <y> Start up time for the External Oscillator
@@ -412,7 +410,7 @@
 // <i> Indicates whether configuration for DFLL is enabled or not
 // <id> enable_dfll48m
 #ifndef CONF_DFLL_CONFIG
-#define CONF_DFLL_CONFIG 1
+#define CONF_DFLL_CONFIG 0
 #endif
 
 // <y> Reference Clock Source
@@ -435,7 +433,7 @@
 // <i> Indicates whether DFLL is enabled or not
 // <id> dfll48m_arch_enable
 #ifndef CONF_DFLL_ENABLE
-#define CONF_DFLL_ENABLE 1
+#define CONF_DFLL_ENABLE 0
 #endif
 
 // <q> Wait Lock
@@ -463,7 +461,7 @@
 // <i> Chill Cycle Disable
 // <id> dfll48m_arch_ccdis
 #ifndef CONF_DFLL_CCDIS
-#define CONF_DFLL_CCDIS 1
+#define CONF_DFLL_CCDIS 0
 #endif
 
 // <q> On Demand
@@ -488,7 +486,7 @@
 // <i> USB Clock Recovery Mode
 // <id> dfll48m_arch_usbcrm
 #ifndef CONF_DFLL_USBCRM
-#define CONF_DFLL_USBCRM 1
+#define CONF_DFLL_USBCRM 0
 #endif
 
 #if CONF_DFLL_USBCRM == 1
@@ -522,7 +520,7 @@
 // <i> Mode
 // <id> dfll48m_mode
 #ifndef CONF_DFLL_MODE
-#define CONF_DFLL_MODE CONF_DFLL_CLOSED_LOOP_MODE
+#define CONF_DFLL_MODE CONF_DFLL_OPEN_LOOP_MODE
 #endif
 
 // <o> Coarse Maximum Step <0x0-0x1F>
@@ -542,7 +540,7 @@
 //  <i> Default: 0
 //  <id> dfll48m_mul
 #ifndef CONF_DFLL_MUL
-#define CONF_DFLL_MUL 48000
+#define CONF_DFLL_MUL 0
 #endif
 
 // <e> DFLL Calibration Overwrite
@@ -585,7 +583,7 @@
 // <i> Indicates whether configuration for DPLL is enabled or not
 // <id> enable_fdpll96m
 #ifndef CONF_DPLL_CONFIG
-#define CONF_DPLL_CONFIG 1
+#define CONF_DPLL_CONFIG 0
 #endif
 
 // <y> Reference Clock Source
@@ -602,7 +600,7 @@
 // <i> Select the clock source.
 // <id> fdpll96m_ref_clock
 #ifndef CONF_DPLL_GCLK
-#define CONF_DPLL_GCLK GCLK_CLKCTRL_GEN_GCLK1_Val
+#define CONF_DPLL_GCLK GCLK_CLKCTRL_GEN_GCLK3_Val
 #endif
 
 #if (CONF_DPLL_GCLK == GCLK_GENCTRL_SRC_XOSC32K)
@@ -620,7 +618,7 @@
 // <i> If this bit is 1: the DFLL will only be running when requested by a peripheral.
 // <id> fdpll96m_arch_ondemand
 #ifndef CONF_DPLL_ONDEMAND
-#define CONF_DPLL_ONDEMAND 0
+#define CONF_DPLL_ONDEMAND 1
 #endif
 
 // <q> Run In Standby
@@ -636,14 +634,14 @@
 // <i> Indicates whether DPLL is enabled or not
 // <id> fdpll96m_arch_enable
 #ifndef CONF_DPLL_ENABLE
-#define CONF_DPLL_ENABLE 1
+#define CONF_DPLL_ENABLE 0
 #endif
 
 // <q> Lock ByPass
 // <i> Enabling it makes the CLK_FDPLL96M always running otherwise it will be turned off when lock signal is low
 // <id> fdpll96m_arch_lbypass
 #ifndef CONF_DPLL_LBYPASS
-#define CONF_DPLL_LBYPASS 1
+#define CONF_DPLL_LBYPASS 0
 #endif
 
 // <o>Clock Divider <0-2047>
@@ -657,14 +655,14 @@
 // <i> Set the  fractional part of the frequency multiplier.
 // <id> fdpll96m_ldrfrac
 #ifndef CONF_DPLL_LDRFRAC
-#define CONF_DPLL_LDRFRAC 0
+#define CONF_DPLL_LDRFRAC 13
 #endif
 
 // <o>DPLL LDR <0-4095>
 // <i> Set the  integer part of the frequency multiplier.
 // <id> fdpll96m_ldr
 #ifndef CONF_DPLL_LDR
-#define CONF_DPLL_LDR 23
+#define CONF_DPLL_LDR 1463
 #endif
 
 // </h>

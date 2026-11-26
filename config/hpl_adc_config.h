@@ -2,8 +2,6 @@
 #ifndef HPL_ADC_CONFIG_H
 #define HPL_ADC_CONFIG_H
 
-#include "sofios_boards.h"
-
 // <<< Use Configuration Wizard in Context Menu >>>
 
 #ifndef CONF_ADC_0_ENABLE
@@ -32,7 +30,7 @@
 // <i> Select the reference for the ADC (REFSEL)
 // <id> adc_reference
 #ifndef CONF_ADC_0_REFSEL
-#define CONF_ADC_0_REFSEL 0x2
+#define CONF_ADC_0_REFSEL 0x0
 #endif
 
 // <o> Prescaler configuration
@@ -47,14 +45,14 @@
 // <i> These bits define the ADC clock relative to the peripheral clock (PRESCALER)
 // <id> adc_prescaler
 #ifndef CONF_ADC_0_PRESCALER
-#define CONF_ADC_0_PRESCALER 0x3
+#define CONF_ADC_0_PRESCALER 0x0
 #endif
 
 // <q> Free Running Mode
 // <i> When enabled, the ADC is in free running mode and a new conversion will be initiated when a previous conversion completes. (FREERUN)
 // <id> adc_freerunning_mode
 #ifndef CONF_ADC_0_FREERUN
-#define CONF_ADC_0_FREERUN 1
+#define CONF_ADC_0_FREERUN 0
 #endif
 
 // <q> Differential Mode
@@ -93,7 +91,7 @@
 // <i> These bits define the Mux selection for the positive ADC input. (MUXPOS)
 // <id> adc_pinmux_positive
 #ifndef CONF_ADC_0_MUXPOS
-#define CONF_ADC_0_MUXPOS 0x02
+#define CONF_ADC_0_MUXPOS 0x0
 #endif
 
 // <o> Negative Mux Input Selection
@@ -110,7 +108,7 @@
 // <i> These bits define the Mux selection for the negative ADC input. (MUXNEG)
 // <id> adc_pinmux_negative
 #ifndef CONF_ADC_0_MUXNEG
-#define CONF_ADC_0_MUXNEG 0x18
+#define CONF_ADC_0_MUXNEG 0x0
 #endif
 
 // </h>
@@ -118,7 +116,7 @@
 // <e> Advanced Configuration
 // <id> adc_advanced_settings
 #ifndef CONF_ADC_0_ADVANCED_CONFIG
-#define CONF_ADC_0_ADVANCED_CONFIG 1
+#define CONF_ADC_0_ADVANCED_CONFIG 0
 #endif
 
 // <q> Run in standby
@@ -180,7 +178,7 @@
 // <i> These bits set the gain factor of the ADC gain stage. (GAIN)
 // <id> adc_arch_gain
 #ifndef CONF_ADC_0_GAIN
-#define CONF_ADC_0_GAIN 0xF
+#define CONF_ADC_0_GAIN 0x0
 #endif
 
 // <o> Adjusting Result / Division Coefficient <0-7>

@@ -2,22 +2,20 @@
 #ifndef HPL_DMAC_CONFIG_H
 #define HPL_DMAC_CONFIG_H
 
-#include "sofios_boards.h"
-
 // <<< Use Configuration Wizard in Context Menu >>>
 
 // <e> DMAC enable
 // <i> Indicates whether dmac is enabled or not
 // <id> dmac_enable
 #ifndef CONF_DMAC_ENABLE
-#define CONF_DMAC_ENABLE 1
+#define CONF_DMAC_ENABLE 0
 #endif
 
 // <q> Priority Level 0
 // <i> Indicates whether Priority Level 0 is enabled or not
 // <id> dmac_lvlen0
 #ifndef CONF_DMAC_LVLEN0
-#define CONF_DMAC_LVLEN0 1
+#define CONF_DMAC_LVLEN0 0
 #endif
 
 // <o> Level 0 Round-Robin Arbitration
@@ -39,7 +37,7 @@
 // <i> Indicates whether Priority Level 1 is enabled or not
 // <id> dmac_lvlen1
 #ifndef CONF_DMAC_LVLEN1
-#define CONF_DMAC_LVLEN1 1
+#define CONF_DMAC_LVLEN1 0
 #endif
 
 // <o> Level 1 Round-Robin Arbitration
@@ -61,7 +59,7 @@
 // <i> Indicates whether Priority Level 2 is enabled or not
 // <id> dmac_lvlen2
 #ifndef CONF_DMAC_LVLEN2
-#define CONF_DMAC_LVLEN2 1
+#define CONF_DMAC_LVLEN2 0
 #endif
 
 // <o> Level 2 Round-Robin Arbitration
@@ -83,7 +81,7 @@
 // <i> Indicates whether Priority Level 3 is enabled or not
 // <id> dmac_lvlen3
 #ifndef CONF_DMAC_LVLEN3
-#define CONF_DMAC_LVLEN3 1
+#define CONF_DMAC_LVLEN3 0
 #endif
 
 // <o> Level 3 Round-Robin Arbitration
@@ -111,14 +109,14 @@
 // <e> Channel 0 settings
 // <id> dmac_channel_0_settings
 #ifndef CONF_DMAC_CHANNEL_0_SETTINGS
-#define CONF_DMAC_CHANNEL_0_SETTINGS 1
+#define CONF_DMAC_CHANNEL_0_SETTINGS 0
 #endif
 
 // <q> Channel Enable
 // <i> Indicates whether channel 0 is enabled or not
 // <id> dmac_enable_0
 #ifndef CONF_DMAC_ENABLE_0
-#define CONF_DMAC_ENABLE_0 1
+#define CONF_DMAC_ENABLE_0 0
 #endif
 
 // <o> Trigger action
@@ -128,7 +126,7 @@
 // <i> Defines the trigger action used for a transfer
 // <id> dmac_trigact_0
 #ifndef CONF_DMAC_TRIGACT_0
-#define CONF_DMAC_TRIGACT_0 2
+#define CONF_DMAC_TRIGACT_0 0
 #endif
 
 // <o> Trigger source
@@ -181,7 +179,7 @@
 // <i> Defines the peripheral trigger which is source of the transfer
 // <id> dmac_trifsrc_0
 #ifndef CONF_DMAC_TRIGSRC_0
-#define CONF_DMAC_TRIGSRC_0 39
+#define CONF_DMAC_TRIGSRC_0 0
 #endif
 
 // <o> Channel Arbitration Level
@@ -258,7 +256,7 @@
 // <i> Indicates whether the destination address incrementation is enabled or not
 // <id> dmac_dstinc_0
 #ifndef CONF_DMAC_DSTINC_0
-#define CONF_DMAC_DSTINC_0 1
+#define CONF_DMAC_DSTINC_0 0
 #endif
 
 // <o> Beat Size
@@ -268,7 +266,7 @@
 // <i> Defines the size of one beat
 // <id> dmac_beatsize_0
 #ifndef CONF_DMAC_BEATSIZE_0
-#define CONF_DMAC_BEATSIZE_0 1
+#define CONF_DMAC_BEATSIZE_0 0
 #endif
 
 // <o> Block Action
@@ -313,7 +311,7 @@
 // <i> Defines the trigger action used for a transfer
 // <id> dmac_trigact_1
 #ifndef CONF_DMAC_TRIGACT_1
-#define CONF_DMAC_TRIGACT_1 3
+#define CONF_DMAC_TRIGACT_1 0
 #endif
 
 // <o> Trigger source

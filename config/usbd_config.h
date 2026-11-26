@@ -2,8 +2,6 @@
 #ifndef USBD_CONFIG_H
 #define USBD_CONFIG_H
 
-#include "sofios_boards.h"
-
 // <<< Use Configuration Wizard in Context Menu >>>
 
 // ---- USB Device Stack Core Options ----

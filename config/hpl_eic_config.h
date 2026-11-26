@@ -2,8 +2,6 @@
 #ifndef HPL_EIC_CONFIG_H
 #define HPL_EIC_CONFIG_H
 
-#include "sofios_boards.h"
-
 // <<< Use Configuration Wizard in Context Menu >>>
 
 // <h> Non-Maskable Interrupt Control
@@ -31,7 +29,7 @@
 // <e> Interrupt 0 Settings
 // <id> eic_arch_enable_irq_setting0
 #ifndef CONF_EIC_ENABLE_IRQ_SETTING0
-#define CONF_EIC_ENABLE_IRQ_SETTING0 1
+#define CONF_EIC_ENABLE_IRQ_SETTING0 0
 #endif
 
 // <q> External Interrupt 0 Event Output Enable
@@ -65,7 +63,7 @@
 // <i> This defines input sense trigger
 // <id> eic_arch_sense0
 #ifndef CONF_EIC_SENSE0
-#define CONF_EIC_SENSE0 EIC_NMICTRL_NMISENSE_BOTH_Val
+#define CONF_EIC_SENSE0 EIC_NMICTRL_NMISENSE_NONE_Val
 #endif
 // </e>
 
@@ -154,7 +152,7 @@
 // <e> Interrupt 3 Settings
 // <id> eic_arch_enable_irq_setting3
 #ifndef CONF_EIC_ENABLE_IRQ_SETTING3
-#define CONF_EIC_ENABLE_IRQ_SETTING3 1
+#define CONF_EIC_ENABLE_IRQ_SETTING3 0
 #endif
 
 // <q> External Interrupt 3 Event Output Enable
@@ -188,14 +186,14 @@
 // <i> This defines input sense trigger
 // <id> eic_arch_sense3
 #ifndef CONF_EIC_SENSE3
-#define CONF_EIC_SENSE3 EIC_NMICTRL_NMISENSE_BOTH_Val
+#define CONF_EIC_SENSE3 EIC_NMICTRL_NMISENSE_NONE_Val
 #endif
 // </e>
 
 // <e> Interrupt 4 Settings
 // <id> eic_arch_enable_irq_setting4
 #ifndef CONF_EIC_ENABLE_IRQ_SETTING4
-#define CONF_EIC_ENABLE_IRQ_SETTING4 1
+#define CONF_EIC_ENABLE_IRQ_SETTING4 0
 #endif
 
 // <q> External Interrupt 4 Event Output Enable
@@ -229,7 +227,7 @@
 // <i> This defines input sense trigger
 // <id> eic_arch_sense4
 #ifndef CONF_EIC_SENSE4
-#define CONF_EIC_SENSE4 EIC_NMICTRL_NMISENSE_FALL_Val
+#define CONF_EIC_SENSE4 EIC_NMICTRL_NMISENSE_NONE_Val
 #endif
 // </e>
 
@@ -318,14 +316,14 @@
 // <e> Interrupt 7 Settings
 // <id> eic_arch_enable_irq_setting7
 #ifndef CONF_EIC_ENABLE_IRQ_SETTING7
-#define CONF_EIC_ENABLE_IRQ_SETTING7 1
+#define CONF_EIC_ENABLE_IRQ_SETTING7 0
 #endif
 
 // <q> External Interrupt 7 Event Output Enable
 // <i> Indicates whether the external interrupt 7 event output is enabled or not
 // <id> eic_arch_extinteo7
 #ifndef CONF_EIC_EXTINTEO7
-#define CONF_EIC_EXTINTEO7 1
+#define CONF_EIC_EXTINTEO7 0
 #endif
 
 // <q> External Interrupt 7 Wake-up Enable
@@ -352,7 +350,7 @@
 // <i> This defines input sense trigger
 // <id> eic_arch_sense7
 #ifndef CONF_EIC_SENSE7
-#define CONF_EIC_SENSE7 EIC_NMICTRL_NMISENSE_FALL_Val
+#define CONF_EIC_SENSE7 EIC_NMICTRL_NMISENSE_NONE_Val
 #endif
 // </e>
 
@@ -646,7 +644,7 @@
 // <e> Interrupt 15 Settings
 // <id> eic_arch_enable_irq_setting15
 #ifndef CONF_EIC_ENABLE_IRQ_SETTING15
-#define CONF_EIC_ENABLE_IRQ_SETTING15 1
+#define CONF_EIC_ENABLE_IRQ_SETTING15 0
 #endif
 
 // <q> External Interrupt 15 Event Output Enable
@@ -680,13 +678,9 @@
 // <i> This defines input sense trigger
 // <id> eic_arch_sense15
 #ifndef CONF_EIC_SENSE15
-#define CONF_EIC_SENSE15 EIC_NMICTRL_NMISENSE_BOTH_Val
+#define CONF_EIC_SENSE15 EIC_NMICTRL_NMISENSE_NONE_Val
 #endif
 // </e>
-
-#ifndef CONFIG_EIC_EXTINT_MAP
-#define CONFIG_EIC_EXTINT_MAP {0, PIN_PB00}, {3, PIN_PB03}, {4, PIN_PB04}, {7, PIN_PB07}, {15, PIN_PA15},
-#endif
 
 // <<< end of configuration section >>>
 

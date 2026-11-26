@@ -30,7 +30,6 @@
 #ifndef ASF_H
 #define ASF_H
 
-
 #include <hal_init.h>
 #include <hal_atomic.h>
 #include <hal_io.h>
@@ -58,7 +57,7 @@
 #include <hal_i2c_m_async.h>
 #include <hal_spi_m_async.h>
 #include <hpl_dma.h>
-
 #include <hpl_pac.h>
 #include <hal_ext_irq.h>
+
 #endif // ASF_H

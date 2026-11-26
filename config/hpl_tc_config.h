@@ -4,14 +4,13 @@
 
 // <<< Use Configuration Wizard in Context Menu >>>
 
+#include <peripheral_clk_config.h>
+
 #ifndef CONF_TC3_ENABLE
 #define CONF_TC3_ENABLE 1
 #endif
 
-#include "sofios_boards.h"
-#include "peripheral_clk_config.h"
-
-// <h> Basic configuration
+// <h> Basic settings
 
 // <y> Prescaler
 // <TC_CTRLA_PRESCALER_DIV1_Val"> No division
@@ -23,22 +22,72 @@
 // <TC_CTRLA_PRESCALER_DIV256_Val"> Divide by 256
 // <TC_CTRLA_PRESCALER_DIV1024_Val"> Divide by 1024
 // <i> This defines the prescaler value
-// <id> timer_prescaler
+// <id> tc_prescaler
 #ifndef CONF_TC3_PRESCALER
 #define CONF_TC3_PRESCALER TC_CTRLA_PRESCALER_DIV8_Val
 #endif
 
-// <o> Length of one timer tick in uS <0-4294967295>
-// <id> timer_tick
-#ifndef CONF_TC3_TIMER_TICK
-#define CONF_TC3_TIMER_TICK 1000
-#endif
 // </h>
 
-// <e> Advanced configuration
-// <id> timer_advanced_configuration
-#ifndef CONF_TC3__ADVANCED_CONFIGURATION_ENABLE
-#define CONF_TC3__ADVANCED_CONFIGURATION_ENABLE 0
+// <h> PWM Waveform Output settings
+// <o> Waveform Period Value (uS) <0x00-0xFFFFFFFF>
+// <i> The unit of this value is us.
+// <id> tc_arch_wave_per_val
+#ifndef CONF_TC3_WAVE_PER_VAL
+#define CONF_TC3_WAVE_PER_VAL 0x3e8
+#endif
+
+// <o> Waveform Duty Value (0.1%) <0x00-0x03E8>
+// <i> The unit of this value is 1/1000.
+// <id> tc_arch_wave_duty_val
+#ifndef CONF_TC3_WAVE_DUTY_VAL
+#define CONF_TC3_WAVE_DUTY_VAL 0x1f4
+#endif
+
+/* Caculate pwm ccx register value based on WAVE_PER_VAL and Waveform Duty Value */
+#if CONF_TC3_PRESCALER < TC_CTRLA_PRESCALER_DIV64_Val
+#define CONF_TC3_CC0                                                                                                   \
+	((uint32_t)(((double)CONF_TC3_WAVE_PER_VAL * CONF_GCLK_TC3_FREQUENCY) / 1000000 / (1 << CONF_TC3_PRESCALER) - 1))
+#define CONF_TC3_CC1 ((CONF_TC3_CC0 * CONF_TC3_WAVE_DUTY_VAL) / 1000)
+
+#elif CONF_TC3_PRESCALER == TC_CTRLA_PRESCALER_DIV64_Val
+#define CONF_TC3_CC0 ((uint32_t)(((double)CONF_TC3_WAVE_PER_VAL * CONF_GCLK_TC3_FREQUENCY) / 64000000 - 1))
+#define CONF_TC3_CC1 ((CONF_TC3_CC0 * CONF_TC3_WAVE_DUTY_VAL) / 1000)
+
+#elif CONF_TC3_PRESCALER == TC_CTRLA_PRESCALER_DIV256_Val
+#define CONF_TC3_CC0 ((uint32_t)(((double)CONF_TC3_WAVE_PER_VAL * CONF_GCLK_TC3_FREQUENCY) / 256000000 - 1))
+#define CONF_TC3_CC1 ((CONF_TC3_CC0 * CONF_TC3_WAVE_DUTY_VAL) / 1000)
+
+#elif CONF_TC3_PRESCALER == TC_CTRLA_PRESCALER_DIV1024_Val
+#define CONF_TC3_CC0 ((uint32_t)(((double)CONF_TC3_WAVE_PER_VAL * CONF_GCLK_TC3_FREQUENCY) / 1024000000 - 1))
+#define CONF_TC3_CC1 ((CONF_TC3_CC0 * CONF_TC3_WAVE_DUTY_VAL) / 1000)
+#endif
+
+// </h>
+
+// <h> Advanced settings
+// <y> Mode
+// <TC_CTRLA_MODE_COUNT16_Val"> Counter in 16-bit mode
+// <TC_CTRLA_MODE_COUNT32_Val"> Counter in 32-bit mode
+// <i> These bits mode
+// <id> tc_arch_mode
+#ifndef CONF_TC3_MODE
+#define CONF_TC3_MODE TC_CTRLA_MODE_COUNT16_Val
+#endif
+
+/*  Unused in 16/32 bit PWM mode */
+#ifndef CONF_TC3_PER
+#define CONF_TC3_PER 0x32
+#endif
+
+/* Commented intentionally. Timer uses fixed value. May be used by other abstractions based on TC. */
+//#define CONF_TC3_WAVEGEN   TC_CTRLA_WAVEGEN_MFRQ_Val
+
+// <q> Run in standby
+// <i> Indicates whether the will continue running in standby sleep mode or not
+// <id> tc_arch_runstdby
+#ifndef CONF_TC3_RUNSTDBY
+#define CONF_TC3_RUNSTDBY 0
 #endif
 
 // <y> Prescaler and Counter Synchronization Selection
@@ -51,21 +100,24 @@
 #define CONF_TC3_PRESCSYNC TC_CTRLA_PRESCSYNC_GCLK_Val
 #endif
 
-// <q> Run in standby
-// <i> Indicates whether the module will continue to run in standby sleep mode
-// <id> tc_arch_runstdby
-#ifndef CONF_TC3_RUNSTDBY
-#define CONF_TC3_RUNSTDBY 0
-#endif
+/* Commented intentionally. Timer uses fixed value. May be used by other abstractions based on TC. */
+//#define CONF_TC3_DIR     0
+//#define CONF_TC3_ONESHOT 0
 
-// <q> Run in debug mode
-// <i> Indicates whether the module will run in debug mode
+/* Commented intentionally. Timer uses fixed value. May be used by other abstractions based on TC. */
+//#define CONF_TC3_INVEN0 0
+//#define CONF_TC3_INVEN1 0
+//#define CONF_TC3_CPTEN0 0
+//#define CONF_TC3_CPTEN1 0
+
+// <q> Debug Running Mode
+// <i> Indicates whether the Debug Running Mode is enabled or not
 // <id> tc_arch_dbgrun
 #ifndef CONF_TC3_DBGRUN
 #define CONF_TC3_DBGRUN 0
 #endif
 
-// </e>
+// </h>
 
 // <e> Event control
 // <id> timer_event_control
@@ -122,44 +174,6 @@
 
 // </e>
 
-// Default values which the driver needs in order to work correctly
-
-// Mode set to 32-bit
-#ifndef CONF_TC3_MODE
-#define CONF_TC3_MODE TC_CTRLA_MODE_COUNT32_Val
-#endif
-
-// CC 1 register set to 0
-#ifndef CONF_TC3_CC1
-#define CONF_TC3_CC1 0
-#endif
-
-// Not used in 32-bit mode
-#define CONF_TC3_PER 0
-
-// Calculating correct top value based on requested tick interval.
-#define CONF_TC3_PRESCALE (1 << CONF_TC3_PRESCALER)
-
-#if CONF_TC3_PRESCALER > TC_CTRLA_PRESCALER_DIV16_Val
-#undef CONF_TC3_PRESCALE
-#define CONF_TC3_PRESCALE 64
-#endif
-
-#if CONF_TC3_PRESCALER > TC_CTRLA_PRESCALER_DIV64_Val
-#undef CONF_TC3_PRESCALE
-#define CONF_TC3_PRESCALE 256
-#endif
-
-#if CONF_TC3_PRESCALER > TC_CTRLA_PRESCALER_DIV256_Val
-#undef CONF_TC3_PRESCALE
-#define CONF_TC3_PRESCALE 1024
-#endif
-
-#ifndef CONF_TC3_CC0
-#define CONF_TC3_CC0                                                                                                   \
-	(uint32_t)(((float)CONF_TC3_TIMER_TICK / 1000000.f) / (1.f / (CONF_GCLK_TC3_FREQUENCY / CONF_TC3_PRESCALE)))
-#endif
-
 #ifndef CONF_TC4_ENABLE
 #define CONF_TC4_ENABLE 1
 #endif
@@ -186,7 +200,7 @@
 // <o> Length of one timer tick in uS <0-4294967295>
 // <id> timer_tick
 #ifndef CONF_TC4_TIMER_TICK
-#define CONF_TC4_TIMER_TICK 250000
+#define CONF_TC4_TIMER_TICK 1000
 #endif
 // </h>
 
