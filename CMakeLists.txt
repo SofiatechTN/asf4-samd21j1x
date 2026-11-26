@@ -30,7 +30,6 @@ file(GLOB_RECURSE ASF_SOURCES
 target_sources(hal_cmsis INTERFACE ${ASF_SOURCES})
 
 target_include_directories(hal_cmsis INTERFACE
-    ${ASF_ROOT}
     ${ASF_ROOT}/CMSIS/Core/Include
     ${ASF_ROOT}/hal/include
     ${ASF_ROOT}/hal/src
